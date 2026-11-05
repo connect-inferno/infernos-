@@ -161,7 +161,7 @@ const Contact: React.FC = () => {
     <section id="contact" ref={root} className="section contact" data-orb="0 0.55 1.05 1.15" data-orb-mobile="0 0.62 1 1">
       <div className="container">
         <div className="cta">
-          <Eyebrow index="(08)">Let's talk</Eyebrow>
+          <Eyebrow index="(07)">Let's talk</Eyebrow>
           <h2 className="cta-title">
             <span className="cta-line">
               <span className="cta-line-inner">Let's build</span>

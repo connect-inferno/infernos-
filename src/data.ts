@@ -415,6 +415,6 @@ export const navLinks = [
   { label: "Work", id: "work" },
   { label: "Services", id: "services" },
   { label: "Process", id: "process" },
-  { label: "Team", id: "team" },
+  // { label: "Team", id: "team" },
   { label: "Contact", id: "contact" },
 ];
