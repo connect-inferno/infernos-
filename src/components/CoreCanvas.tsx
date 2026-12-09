@@ -50,7 +50,19 @@ const CoreCanvas: React.FC = () => {
           if (sec.getBoundingClientRect().top <= vh * 0.55) active = sec;
         }
         const pose = active && readPose(active, mobileQuery.matches);
-        if (pose) s.setPose(pose);
+        if (!pose) return;
+        // data-orb-ignite: the core starts dim and small as the section comes in,
+        // then swells and burns past its usual brightness as you scroll through
+        if (active!.hasAttribute("data-orb-ignite")) {
+          const top = active!.getBoundingClientRect().top;
+          const t = Math.min(1, Math.max(0, (vh * 0.55 - top) / (vh * 0.5)));
+          const e = t * t * (3 - 2 * t);
+          // a short flare as it catches, then it settles to a strong burn
+          const flare = Math.sin(Math.PI * Math.min(1, Math.max(0, (t - 0.6) / 0.4)));
+          pose.intensity *= 0.08 + 2.0 * e + 0.9 * flare;
+          pose.scale *= 0.5 + 0.55 * e + 0.08 * flare;
+        }
+        s.setPose(pose);
       };
 
       const offScroll = onScroll((y, v) => {

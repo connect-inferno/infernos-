@@ -34,7 +34,7 @@ const Stats: React.FC = () => {
   }, []);
 
   return (
-    <section ref={root} className="section stats" data-orb="0 0.32 0.62 0.9" data-orb-mobile="0 0.35 0.85 0.8" aria-label="Studio in numbers">
+    <section ref={root} className="section stats" data-orb="0 0.32 0.62 0.9" data-orb-mobile="0 0.35 0.85 0.8" data-orb-ignite aria-label="Studio in numbers">
       <div className="container">
         <h2 className="stats-kicker" data-reveal>
           <span>Small team.</span>
