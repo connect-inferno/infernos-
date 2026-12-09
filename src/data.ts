@@ -125,16 +125,6 @@ export const projects: Project[] = [
     year: "2026",
   },
   {
-    title: "Mayur Nursery",
-    category: "E-commerce · Inventory",
-    desc: "E-commerce plant platform with catalog, care guides and inventory management for a growing nursery.",
-    cover: "/covers/m1.webp",
-    link: "https://mayurnursery.in.net/?i=2",
-    domain: "mayurnursery.in.net",
-    features: ["Product catalog", "Plant care guides", "Inventory management"],
-    year: "2025",
-  },
-  {
     title: "Developer Portfolio",
     category: "Portfolio · Motion",
     desc: "Interactive developer portfolio with video previews, smooth animations and a component-based architecture.",

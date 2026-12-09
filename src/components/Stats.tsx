@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "../lib/motion";
 import { stats } from "../data";
 
-/** The core swells to centre stage here; glass tiles float in front of it. */
+/** The core rises behind the headline; the numbers sit on dark ground below it. */
 const Stats: React.FC = () => {
   const root = useRef<HTMLElement>(null);
 
@@ -34,11 +34,12 @@ const Stats: React.FC = () => {
   }, []);
 
   return (
-    <section ref={root} className="section stats" data-orb="0 0 1.1 1" data-orb-mobile="0 0 1.3 0.9" aria-label="Studio in numbers">
+    <section ref={root} className="section stats" data-orb="0 0.32 0.62 0.9" data-orb-mobile="0 0.35 0.85 0.8" aria-label="Studio in numbers">
       <div className="container">
-        <p className="stats-kicker" data-reveal>
-          Small team. <em className="serif-accent">Serious output.</em>
-        </p>
+        <h2 className="stats-kicker" data-reveal>
+          <span>Small team.</span>
+          <em className="serif-accent">Serious output.</em>
+        </h2>
         <div className="stats-grid">
           {stats.map((s) => (
             <div className="stat" key={s.label}>
