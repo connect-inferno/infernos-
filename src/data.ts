@@ -6,8 +6,8 @@
 export const CONTACT = {
   email: "contact@infernos.co.in",
   whatsapp: "https://wa.me/7774942956",
-  instagram: "https://instagram.com/connect.inferno",
-  linkedin: "https://www.linkedin.com/in/infernos-solutions/",
+  instagram: "https://www.instagram.com/infernos.it/",
+  linkedin: "https://www.linkedin.com/company/infernos-it-solutions/",
   maps: "https://maps.app.goo.gl/wiWJZhKQf5K1g8rE6",
   city: "Sangli, Maharashtra, India",
 };
