@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { gsap, lockScroll, onScroll, scrollToId, scrollToTop } from "../lib/motion";
+import { gsap, lockScroll, onScroll, scrollToId, scrollToTop, useSiteReady } from "../lib/motion";
 import { navLinks, CONTACT } from "../data";
 import { LogoMark, RollButton } from "./ui";
 import { useFocusTrap } from "../lib/focus";
@@ -25,6 +25,24 @@ const Nav: React.FC = () => {
   const tl = useRef<gsap.core.Timeline | null>(null);
   const time = useLocalTime();
   const doom = useTheme() === "doom";
+  const ready = useSiteReady();
+  const [hint, setHint] = useState(false);
+
+  // Phones only show the gem, so point it out on every visit until it has been tapped once
+  useEffect(() => {
+    if (!ready || !window.matchMedia("(max-width: 560px)").matches) return;
+    try {
+      if (localStorage.getItem("infernos-doom-used")) return;
+    } catch {
+      /* ignore */
+    }
+    const show = window.setTimeout(() => setHint(true), 1200);
+    const hide = window.setTimeout(() => setHint(false), 11000);
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
+    };
+  }, [ready]);
 
   // Hide on scroll down, reveal on scroll up
   useEffect(() => {
@@ -103,9 +121,18 @@ const Nav: React.FC = () => {
           <span className="nav-time">
             <span className="nav-time-dot" /> Sangli {time} IST
           </span>
+          <span className="doom-toggle-wrap">
           <button
-            className="doom-toggle"
-            onClick={() => requestTheme(doom ? "inferno" : "doom")}
+            className={`doom-toggle ${hint ? "doom-toggle--hint" : ""}`}
+            onClick={() => {
+              setHint(false);
+              try {
+                localStorage.setItem("infernos-doom-used", "1");
+              } catch {
+                /* ignore */
+              }
+              requestTheme(doom ? "inferno" : "doom");
+            }}
             aria-pressed={doom}
             aria-label={doom ? "Exit Doomsday: back to the dark theme" : "Enter Doomsday: switch to the marble and gold theme"}
             data-cursor={doom ? "Restore" : "Take over"}
@@ -113,6 +140,13 @@ const Nav: React.FC = () => {
             <span className="doom-toggle-gem" aria-hidden="true" />
             <span className="doom-toggle-label">{doom ? "Exit Doomsday" : "Enter Doomsday"}</span>
           </button>
+          {hint && (
+            <span className="doom-hint" role="status" onClick={() => setHint(false)}>
+              <strong>{doom ? "Tap to restore the fire" : "Tap to enter Doomsday"}</strong>
+              <span>{doom ? "Back to the dark theme" : "Watch Infernos take over the site"}</span>
+            </span>
+          )}
+          </span>
           <RollButton className="nav-cta" onClick={() => go("contact")}>
             {doom ? "Seek an audience" : "Let's talk"}
           </RollButton>

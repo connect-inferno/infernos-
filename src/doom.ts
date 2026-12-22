@@ -5,7 +5,7 @@
 
 /** Under the headline when Doomsday begins (one is picked at random). */
 export const takeoverLines = [
-  "Welcome to Infernia, where every pixel is marble and gold.",
+  "Infernos has taken over. Welcome to Infernia, where every pixel is marble and gold.",
   "We looked at fourteen million futures. You grow in every one.",
   "Your growth is now… inevitable.",
   "Lesser studios build websites. Infernos builds empires.",
@@ -32,6 +32,7 @@ export const decrees = [
   "Whatever it takes. Within your budget.",
   "Mobile-first is not a suggestion. It is law.",
   "Infernos has seen the end of your downtime. It is now.",
+  "God Emperor Doom has arrived. Your website will be marble by sundown.",
   "I am Infernos.",
 ];
 

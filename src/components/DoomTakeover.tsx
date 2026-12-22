@@ -32,7 +32,7 @@ const makeCracks = (count: number) => {
 const COPY: Record<Theme, { kicker: string; title: string }> = {
   doom: {
     kicker: "Doomsday protocol · initiated",
-    title: "Infernos has taken over.",
+    title: "God Emperor Doom has arrived.",
   },
   inferno: {
     kicker: "Doomsday protocol · revoked",
