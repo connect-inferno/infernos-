@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
-import { gsap, lockScroll, onScroll, scrollToId, scrollToTop, useSiteReady } from "../lib/motion";
+import { gsap, lockScroll, onScroll, scrollToId, scrollToTop, useMedia, useSiteReady } from "../lib/motion";
 import { navLinks, CONTACT } from "../data";
 import { LogoMark, RollButton } from "./ui";
 import { useFocusTrap } from "../lib/focus";
-import { requestTheme, useTheme } from "../lib/theme";
+import { getTheme, requestTheme, useTheme } from "../lib/theme";
+import DoomEmperor from "./DoomEmperor";
 
 const useLocalTime = () => {
   const fmt = () =>
@@ -28,21 +29,22 @@ const Nav: React.FC = () => {
   const ready = useSiteReady();
   const [hint, setHint] = useState(false);
 
-  // Phones only show the gem, so point it out on every visit until it has been tapped once
+  const phone = useMedia("(max-width: 560px)");
+  const hintDone = useRef(false);
+
+  // Phones only show the gem, so the emperor points it out while the visitor is at the top
+  // of the page, until it is tapped. In the marble world he skips anyone who has used it before.
   useEffect(() => {
-    if (!ready || !window.matchMedia("(max-width: 560px)").matches) return;
+    setHint(false);
+    if (!ready || !phone || hintDone.current) return;
     try {
-      if (localStorage.getItem("infernos-doom-used")) return;
+      if (getTheme() === "doom" && localStorage.getItem("infernos-doom-used")) return;
     } catch {
       /* ignore */
     }
     const show = window.setTimeout(() => setHint(true), 1200);
-    const hide = window.setTimeout(() => setHint(false), 11000);
-    return () => {
-      window.clearTimeout(show);
-      window.clearTimeout(hide);
-    };
-  }, [ready]);
+    return () => window.clearTimeout(show);
+  }, [ready, phone]);
 
   // Hide on scroll down, reveal on scroll up
   useEffect(() => {
@@ -96,6 +98,17 @@ const Nav: React.FC = () => {
     () => menuRef.current?.querySelector<HTMLElement>(".menu-link") ?? null
   );
 
+  const toggleDoom = () => {
+    hintDone.current = true;
+    setHint(false);
+    try {
+      localStorage.setItem("infernos-doom-used", "1");
+    } catch {
+      /* ignore */
+    }
+    requestTheme(doom ? "inferno" : "doom");
+  };
+
   const go = (id: string) => {
     setOpen(false);
     window.setTimeout(() => scrollToId(id), open ? 450 : 0);
@@ -124,15 +137,7 @@ const Nav: React.FC = () => {
           <span className="doom-toggle-wrap">
           <button
             className={`doom-toggle ${hint ? "doom-toggle--hint" : ""}`}
-            onClick={() => {
-              setHint(false);
-              try {
-                localStorage.setItem("infernos-doom-used", "1");
-              } catch {
-                /* ignore */
-              }
-              requestTheme(doom ? "inferno" : "doom");
-            }}
+            onClick={toggleDoom}
             aria-pressed={doom}
             aria-label={doom ? "Exit Doomsday: back to the dark theme" : "Enter Doomsday: switch to the marble and gold theme"}
             data-cursor={doom ? "Restore" : "Take over"}
@@ -140,10 +145,13 @@ const Nav: React.FC = () => {
             <span className="doom-toggle-gem" aria-hidden="true" />
             <span className="doom-toggle-label">{doom ? "Exit Doomsday" : "Enter Doomsday"}</span>
           </button>
-          {hint && (
-            <span className="doom-hint" role="status" onClick={() => setHint(false)}>
+          {hint && !open && !scrolled && (
+            <span className="doom-callout" onClick={toggleDoom}>
+            <span className="doom-hint" role="status">
               <strong>{doom ? "Tap to restore the fire" : "Tap to enter Doomsday"}</strong>
               <span>{doom ? "Back to the dark theme" : "Watch Infernos take over the site"}</span>
+            </span>
+            <DoomEmperor />
             </span>
           )}
           </span>
