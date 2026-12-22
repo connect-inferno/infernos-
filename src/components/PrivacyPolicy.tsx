@@ -9,7 +9,7 @@ interface Props {
   onClose: () => void;
 }
 
-const LAST_UPDATED = "13 October 2026";
+const LAST_UPDATED = "22 December 2026";
 
 const PrivacyPolicy: React.FC<Props> = ({ open, onClose }) => {
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -58,8 +58,8 @@ const PrivacyPolicy: React.FC<Props> = ({ open, onClose }) => {
 
           <h3>What we collect</h3>
           <p>
-            When you submit the contact form, we collect your name, phone number, email address, and message. That's
-            it — we don't collect anything else about you through this site.
+            When you submit the contact form, we collect your name, phone number, email address, and message. We
+            also count visits anonymously, as described under third-party services.
           </p>
 
           <h3>How it's used</h3>
@@ -81,7 +81,9 @@ const PrivacyPolicy: React.FC<Props> = ({ open, onClose }) => {
             <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
               Google's own privacy policy
             </a>
-            . We don't run any analytics or advertising trackers on this site.
+            . We use Vercel Web Analytics to see how many people visit, which pages
+            they open, which site they came from, and their country, browser and device type. It uses no cookies. We don't run
+            any advertising trackers.
           </p>
 
           <h3>Your rights</h3>

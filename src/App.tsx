@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { gsap, ScrollTrigger, useSiteReady, prefersReducedMotion } from "./lib/motion";
 import Preloader from "./components/Preloader";
 import Cursor from "./components/Cursor";
@@ -82,6 +83,7 @@ const App: React.FC = () => {
       <Footer />
       <DoomTakeover />
       <DoomDecree />
+      <Analytics />
     </>
   );
 };
