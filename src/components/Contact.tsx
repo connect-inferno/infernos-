@@ -3,6 +3,7 @@ import { gsap } from "../lib/motion";
 import { CONTACT } from "../data";
 import { Eyebrow, RollButton } from "./ui";
 import PrivacyPolicy from "./PrivacyPolicy";
+import DoomText from "./DoomText";
 
 type SendState = "idle" | "sending" | "sent" | "error";
 
@@ -164,7 +165,7 @@ const Contact: React.FC = () => {
           <Eyebrow index="(07)">Let's talk</Eyebrow>
           <h2 className="cta-title">
             <span className="cta-line">
-              <span className="cta-line-inner">Let's build</span>
+              <span className="cta-line-inner"><DoomText doom={<>Let's conquer</>}>Let's build</DoomText></span>
             </span>
             <span className="cta-line">
               <span className="cta-line-inner">

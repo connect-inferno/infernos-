@@ -16,6 +16,8 @@ import Testimonials from "./components/Testimonials";
 // import Team from "./components/Team";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import DoomTakeover from "./components/DoomTakeover";
+import DoomDecree from "./components/DoomDecree";
 import { projects } from "./data";
 
 const App: React.FC = () => {
@@ -78,6 +80,8 @@ const App: React.FC = () => {
         <Contact />
       </main>
       <Footer />
+      <DoomTakeover />
+      <DoomDecree />
     </>
   );
 };

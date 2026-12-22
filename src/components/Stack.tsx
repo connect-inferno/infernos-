@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef } from "react";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import { techGroups } from "../data";
 import { Eyebrow } from "./ui";
+import DoomText from "./DoomText";
 
 /**
  * A draggable 3D sphere of every technology we ship with. Points sit on a
@@ -114,9 +115,9 @@ const Stack: React.FC = () => (
   <section id="stack" className="section stack" data-orb="0.5 0 0.4 0.5" data-orb-mobile="-0.9 -0.8 0.3 0.25">
     <div className="container stack-grid">
       <div className="stack-copy">
-        <Eyebrow index="(04)">Arsenal</Eyebrow>
+        <Eyebrow index="(04)"><DoomText doom={<>The royal armoury</>}>Arsenal</DoomText></Eyebrow>
         <h2 className="display-lg" data-split>
-          Modern tools, <em className="serif-accent">battle-tested</em>
+          <DoomText doom={<>Our arsenal, <em className="serif-accent">battle-forged</em></>}>Modern tools, <em className="serif-accent">battle-tested</em></DoomText>
         </h2>
         <p className="lead" data-reveal>
           We pick the stack for your problem — not the other way round. Spin the sphere.

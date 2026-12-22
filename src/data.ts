@@ -21,9 +21,22 @@ export interface Project {
   cover: string;
   domain: string;
   year: string;
+  /** Optional label shown on the cover, to spotlight a project */
+  tag?: string;
 }
 
 export const projects: Project[] = [
+  {
+    title: "Suyog Motors",
+    category: "Automobile · Used cars",
+    desc: "Showroom website for a certified used-car dealer in Sangli, where buyers browse inspected cars and book a visit online.",
+    cover: "/covers/suyog.webp",
+    link: "https://suyogmotors.in/",
+    domain: "suyogmotors.in",
+    features: ["Inspected used-car listings", "Online visit booking", "Fast, mobile-first browsing"],
+    year: "2026",
+    tag: "Latest project",
+  },
   {
     title: "Stylux",
     category: "SaaS · Salon management",
@@ -140,36 +153,44 @@ export interface Service {
   title: string;
   description: string;
   tags: string[];
+  /** Our own work that shows this service, revealed beside the open title */
+  image: string;
 }
 
 export const services: Service[] = [
   {
     title: "Web platforms",
+    image: "/covers/yashraj.webp",
     description: "Full-stack web applications with clean architecture, fast load times and infrastructure that scales with your traffic.",
     tags: ["React", "Next.js", "Node.js", "APIs"],
   },
   {
     title: "Mobile apps",
+    image: "/covers/1streply.webp",
     description: "Native and cross-platform mobile apps with smooth performance and store-ready quality on iOS and Android.",
     tags: ["Flutter", "iOS", "Android", "Firebase"],
   },
   {
     title: "UI / UX design",
+    image: "/covers/natural.webp",
     description: "Interfaces designed around real user behaviour — wireframes, prototypes and design systems that convert.",
     tags: ["Research", "Prototypes", "Design systems", "3D & motion"],
   },
   {
     title: "E-commerce",
+    image: "/covers/prernasarees.webp",
     description: "Storefronts with catalog management, payments and order flows — proven across fashion, fitness and retail clients.",
     tags: ["Catalogs", "Payments", "Checkout", "Inventory"],
   },
   {
     title: "Digital transformation",
+    image: "/covers/stylux.webp",
     description: "We modernize legacy workflows into reliable digital systems — from inventory scanning to patient records.",
     tags: ["Automation", "Dashboards", "Integrations", "Barcode"],
   },
   {
     title: "Maintenance & support",
+    image: "/covers/etech.webp",
     description: "Post-launch monitoring, updates and continuous improvement so the product you ship keeps getting better.",
     tags: ["Monitoring", "Updates", "SEO", "Hosting"],
   },
@@ -177,53 +198,61 @@ export const services: Service[] = [
 
 export interface Phase {
   num: string;
+  /** Short stage label shown under the big number */
   name: string;
   heading: string;
   description: string;
+  /** What the client gets at this step */
   deliverables: string[];
-  code: string;
+  /** One reassuring line at the bottom of the card */
+  note: string;
 }
 
 export const phases: Phase[] = [
   {
     num: "01",
-    name: "Discover",
-    heading: "Discovery & strategy",
-    description: "We listen to your goals, analyze your market and define exactly what to build — before a single line of code.",
-    deliverables: ["Requirements document", "Technical feasibility report", "Fixed scope & quote"],
-    code: "analyze({ goals, market, budget })",
+    name: "Understand",
+    heading: "Getting to know your business",
+    description:
+      "We start by listening. We learn how your business works day to day and where you want to go. Then we suggest the solutions that fit you best.",
+    deliverables: ["More growth", "Happier customers", "Less stress for you", "Run your business from anywhere"],
+    note: "This first meeting is completely free.",
   },
   {
     num: "02",
-    name: "Design",
-    heading: "Design & architecture",
-    description: "Wireframes, interactive prototypes and a technical blueprint — you see and approve the product before development starts.",
-    deliverables: ["Clickable prototype", "System architecture diagram", "Design system"],
-    code: "createUI({ prototype: 'interactive' })",
+    name: "Demo",
+    heading: "A free demo, before you decide",
+    description:
+      "We make a demo of your software, free of cost, so you can see how it will look and work. Take your time. You can say yes, ask for changes, or simply pass on it.",
+    deliverables: ["Free demo", "Our past work", "2–3 quotations to choose from"],
+    note: "If you like it, we share 2–3 quotations made for your needs.",
   },
   {
     num: "03",
-    name: "Develop",
-    heading: "Development & integration",
-    description: "Engineers build in weekly increments with staging links, so you watch the product come alive — no black box.",
-    deliverables: ["Weekly staging builds", "Code in your repository", "Progress reports"],
-    code: "app.pushToStaging({ weekly: true })",
+    name: "Build",
+    heading: "Building your software",
+    description:
+      "Once you choose a plan, we start building. We keep you updated along the way, so you always know how your software is coming along.",
+    deliverables: ["Full development", "Regular updates", "Everything we agreed on"],
+    note: "Work begins with the first instalment.",
   },
   {
     num: "04",
     name: "Test",
-    heading: "Testing & QA",
-    description: "Functional, performance and security testing across devices before anything reaches your users.",
-    deliverables: ["Test reports", "Performance audit", "Security checklist"],
-    code: "await runTests({ e2e: true, perf: true })",
+    heading: "Testing and care",
+    description:
+      "We test everything on different phones and computers, so it works just as planned. If we find a problem, we fix it. You also get free changes for a while after launch.",
+    deliverables: ["Tested on all devices", "Bug fixes", "1–6 months of free changes"],
+    note: "You pay the final amount only when you are fully happy.",
   },
   {
     num: "05",
-    name: "Launch",
-    heading: "Launch & support",
-    description: "We deploy to production, hand over documentation and stay on for maintenance, monitoring and improvements.",
-    deliverables: ["Production deploy", "Documentation handover", "Ongoing support plan"],
-    code: "await deploy({ env: 'production' })",
+    name: "Grow",
+    heading: "Growing together",
+    description:
+      "Our work does not end at launch. We stay with you for support, suggest updates that fit your budget, and share ideas for new software that can help you grow.",
+    deliverables: ["Long-term support", "Updates within your budget", "New software ideas"],
+    note: "We stay with you as your business grows.",
   },
 ];
 
@@ -234,11 +263,27 @@ export const techGroups: { label: string; items: string[] }[] = [
   { label: "Deploy", items: ["Vercel", "AWS", "Docker", "Git", "CI/CD"] },
 ];
 
+/** Industries we have built for, each with a real client from our work */
+export const industries: { name: string; client: string }[] = [
+  { name: "Automobile", client: "Suyog Motors" },
+  { name: "Fashion & sarees", client: "Prerna Sarees" },
+  { name: "Fitness & nutrition", client: "Muscle Build Nutrition" },
+  { name: "Salons & beauty", client: "Stylux" },
+  { name: "Events", client: "Shubharambh Events" },
+  { name: "Photography", client: "Natural Photo Studios" },
+  { name: "Elevators & industry", client: "E-Tech Elevators" },
+  { name: "Security services", client: "Samarth & Noble Security" },
+  { name: "Architecture & careers", client: "Yashraj Business Group" },
+  { name: "Plants & nursery", client: "Mayur Nursery" },
+  { name: "Healthcare", client: "MediCore" },
+];
+
+/** Counted from the lists above, so the numbers always match the rest of the site */
 export const stats = [
-  { target: 10, suffix: "+", label: "Projects shipped", note: "across 5 industries" },
-  { target: 96, suffix: "%", label: "Client satisfaction", note: "from real client feedback" },
-  { target: 6, suffix: "", label: "Products in production", note: "live & maintained today" },
-  { target: 2, suffix: "+", label: "Years in business", note: "and growing" },
+  { target: projects.length, suffix: "", label: "Projects delivered", note: "Websites, apps and online stores" },
+  { target: industries.length, suffix: "", label: "Industries served", note: "From retail to healthcare" },
+  { target: 2, suffix: "", label: "Products of our own", note: "Stylux and 1stReply" },
+  { target: 2, suffix: "+", label: "Years in business", note: "Based in Sangli" },
 ];
 
 export interface Testimonial {

@@ -2,8 +2,12 @@ import React, { useEffect, useRef } from "react";
 import { gsap } from "../lib/motion";
 import { phases } from "../data";
 import { Eyebrow } from "./ui";
+import DoomText from "./DoomText";
 
-/** Sticky stacked cards: each phase slides over the last, which recedes into depth. */
+/**
+ * How we work, as five stacked cards (also used as presentation slides): each step
+ * slides over the last, which recedes into depth.
+ */
 const Process: React.FC = () => {
   const root = useRef<HTMLElement>(null);
 
@@ -49,7 +53,7 @@ const Process: React.FC = () => {
         <div className="process-head">
           <Eyebrow index="(05)">Process</Eyebrow>
           <h2 className="display-lg" data-split>
-            Transparent from <em className="serif-accent">kickoff to launch</em>
+            <DoomText doom={<>How the <em className="serif-accent">takeover unfolds</em></>}>How we <em className="serif-accent">work with you</em></DoomText>
           </h2>
         </div>
 
@@ -59,19 +63,19 @@ const Process: React.FC = () => {
               <div className="pcard-inner">
                 <div className="pcard-left">
                   <span className="pcard-num">{p.num}</span>
-                  <span className="pcard-name">{p.name}</span>
+                  <span className="pcard-name">
+                    Step {i + 1} of {phases.length} · {p.name}
+                  </span>
                 </div>
                 <div className="pcard-right">
                   <h3>{p.heading}</h3>
                   <p>{p.description}</p>
-                  <ul className="pcard-deliv">
+                  <ul className="pcard-deliv" aria-label="What you get">
                     {p.deliverables.map((d) => (
                       <li key={d}>{d}</li>
                     ))}
                   </ul>
-                  <code className="pcard-code">
-                    <span className="pcard-prompt">$</span> {p.code}
-                  </code>
+                  <p className="pcard-note">{p.note}</p>
                 </div>
                 <div className="pcard-fuse" />
               </div>

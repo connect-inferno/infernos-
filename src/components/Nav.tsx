@@ -3,6 +3,7 @@ import { gsap, lockScroll, onScroll, scrollToId, scrollToTop } from "../lib/moti
 import { navLinks, CONTACT } from "../data";
 import { LogoMark, RollButton } from "./ui";
 import { useFocusTrap } from "../lib/focus";
+import { requestTheme, useTheme } from "../lib/theme";
 
 const useLocalTime = () => {
   const fmt = () =>
@@ -23,6 +24,7 @@ const Nav: React.FC = () => {
   const burgerRef = useRef<HTMLButtonElement>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
   const time = useLocalTime();
+  const doom = useTheme() === "doom";
 
   // Hide on scroll down, reveal on scroll up
   useEffect(() => {
@@ -101,8 +103,18 @@ const Nav: React.FC = () => {
           <span className="nav-time">
             <span className="nav-time-dot" /> Sangli {time} IST
           </span>
+          <button
+            className="doom-toggle"
+            onClick={() => requestTheme(doom ? "inferno" : "doom")}
+            aria-pressed={doom}
+            aria-label={doom ? "Exit Doomsday: back to the dark theme" : "Enter Doomsday: switch to the marble and gold theme"}
+            data-cursor={doom ? "Restore" : "Take over"}
+          >
+            <span className="doom-toggle-gem" aria-hidden="true" />
+            <span className="doom-toggle-label">{doom ? "Exit Doomsday" : "Enter Doomsday"}</span>
+          </button>
           <RollButton className="nav-cta" onClick={() => go("contact")}>
-            Let's talk
+            {doom ? "Seek an audience" : "Let's talk"}
           </RollButton>
           <button
             ref={burgerRef}

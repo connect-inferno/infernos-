@@ -38,6 +38,7 @@ void main() {
 const coreFragment = /* glsl */ `
 uniform float uTime;
 uniform float uIntensity;
+uniform float uDoom;
 varying float vDisp;
 varying vec3 vViewPos;
 varying vec3 vObjPos;
@@ -78,6 +79,21 @@ void main() {
 
   vec3 col = base + emit + rim;
   col = col / (1.0 + col * 0.35);
+
+  // Doomsday: polished white marble, cracked with molten gold
+  if (uDoom > 0.001) {
+    float grain = snoise(vObjPos * 4.5) * 0.5 + 0.5;
+    vec3 marble = vec3(0.95, 0.93, 0.89) * (0.9 + 0.1 * grain);
+    float grey = 1.0 - smoothstep(0.0, 0.05, abs(snoise(vObjPos * 1.7 + 7.0)));
+    marble = mix(marble, vec3(0.52, 0.5, 0.47), grey * 0.45);
+    float seam = 1.0 - smoothstep(0.0, 0.11, abs(vn));
+    float spec = pow(max(dot(reflect(-L, N), V), 0.0), 28.0);
+    vec3 goldC = vec3(0.8, 0.56, 0.18);
+    vec3 lit = marble * (0.5 + 0.6 * diff) + spec * 0.3;
+    lit = mix(lit, goldC * (0.42 + 0.6 * diff) + vec3(1.0, 0.88, 0.6) * spec * 0.7, seam);
+    lit += goldC * fres * 0.25;
+    col = mix(col, lit, uDoom);
+  }
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -92,12 +108,13 @@ void main() {
 
 const haloFragment = /* glsl */ `
 uniform float uIntensity;
+uniform float uDoom;
 varying vec2 vUv;
 void main() {
   float d = length(vUv - 0.5) * 2.0;
   float a = pow(1.0 - smoothstep(0.0, 1.0, d), 2.4);
   vec3 col = mix(vec3(1.0, 0.22, 0.04), vec3(1.0, 0.55, 0.2), a);
-  gl_FragColor = vec4(col, a * 0.55 * uIntensity);
+  gl_FragColor = vec4(col, a * 0.55 * uIntensity * (1.0 - uDoom));
 }
 `;
 
@@ -128,6 +145,7 @@ void main() {
 const emberFragment = /* glsl */ `
 uniform float uTime;
 uniform float uIntensity;
+uniform float uDoom;
 varying float vSeed;
 varying float vFade;
 void main() {
@@ -137,6 +155,7 @@ void main() {
   float core = smoothstep(0.5, 0.0, d);
   float flicker = 0.55 + 0.45 * sin(uTime * (2.0 + vSeed * 6.0) + vSeed * 50.0);
   vec3 col = mix(vec3(1.0, 0.3, 0.05), vec3(1.0, 0.75, 0.35), vSeed);
+  col = mix(col, mix(vec3(0.62, 0.44, 0.14), vec3(0.85, 0.66, 0.3), vSeed), uDoom);
   gl_FragColor = vec4(col, core * core * flicker * vFade * (0.35 + 0.65 * uIntensity));
 }
 `;
@@ -160,6 +179,11 @@ export class InfernoScene {
   private time = 0;
   private running = false;
   private reduced: boolean;
+  private doom = 0;
+  private doomTarget = 0;
+  private emberNormal = false;
+  private static readonly SHELL = [new THREE.Color(0xff6a2b), new THREE.Color(0x8a6a2c)];
+  private static readonly RING = [new THREE.Color(0xffa060), new THREE.Color(0xa07a30)];
 
   private pose: CorePose = { x: 0.45, y: 0, scale: 1, intensity: 1 };
   private target: CorePose = { x: 0.45, y: 0, scale: 1, intensity: 1 };
@@ -187,6 +211,7 @@ export class InfernoScene {
         uAmp: { value: 0.16 },
         uFreq: { value: 1.25 },
         uIntensity: { value: 1 },
+        uDoom: { value: 0 },
       },
     });
     const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1, detail), this.coreMat);
@@ -222,7 +247,7 @@ export class InfernoScene {
     this.haloMat = new THREE.ShaderMaterial({
       vertexShader: haloVertex,
       fragmentShader: haloFragment,
-      uniforms: { uIntensity: { value: 1 } },
+      uniforms: { uIntensity: { value: 1 }, uDoom: { value: 0 } },
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
@@ -256,6 +281,7 @@ export class InfernoScene {
         uScroll: { value: 0 },
         uSize: { value: opts.mobile ? 3.2 : 4.2 },
         uIntensity: { value: 1 },
+        uDoom: { value: 0 },
       },
       transparent: true,
       depthWrite: false,
@@ -282,6 +308,12 @@ export class InfernoScene {
 
   setPose(p: CorePose) {
     this.target = p;
+  }
+
+  /** Doomsday theme: blends the core to marble and gold over about a second. */
+  setDoom(on: boolean, immediate = false) {
+    this.doomTarget = on ? 1 : 0;
+    if (immediate || this.reduced) this.doom = this.doomTarget;
   }
 
   setPointer(nx: number, ny: number) {
@@ -352,6 +384,22 @@ export class InfernoScene {
     this.emberMat.uniforms.uTime.value = this.time;
     this.emberMat.uniforms.uScroll.value = this.scrollSmooth * 0.004;
     this.emberMat.uniforms.uIntensity.value = 0.45 + p.intensity * 0.55;
+
+    this.doom = damp(this.doom, this.doomTarget, 3.5, dt);
+    const dm = this.doom;
+    this.coreMat.uniforms.uDoom.value = dm;
+    this.haloMat.uniforms.uDoom.value = dm;
+    this.emberMat.uniforms.uDoom.value = dm;
+    (this.shell.material as THREE.LineBasicMaterial).color.lerpColors(InfernoScene.SHELL[0], InfernoScene.SHELL[1], dm);
+    (this.shell.material as THREE.LineBasicMaterial).opacity = 0.16 + dm * 0.14;
+    (this.ring.material as THREE.PointsMaterial).color.lerpColors(InfernoScene.RING[0], InfernoScene.RING[1], dm);
+    // Additive sparks vanish on a light page, so the dust switches to normal blending
+    const wantNormal = dm > 0.5;
+    if (wantNormal !== this.emberNormal) {
+      this.emberNormal = wantNormal;
+      this.emberMat.blending = wantNormal ? THREE.NormalBlending : THREE.AdditiveBlending;
+      this.emberMat.needsUpdate = true;
+    }
 
     this.renderer.render(this.scene, this.camera);
   }

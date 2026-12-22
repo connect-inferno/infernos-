@@ -3,15 +3,23 @@ import { gsap } from "../lib/motion";
 import { Eyebrow } from "./ui";
 
 const MANIFESTO =
-  "Infernos is a product studio from Sangli. We design, engineer and ship web platforms, mobile apps and e-commerce systems — and we treat every product we touch like it's our own.";
+  "Infernos is an IT solutions company from Sangli. We design, engineer and ship web platforms, mobile apps and e-commerce systems — and we treat every product we touch like it's our own.";
 
 const HOT = new Set(["design,", "engineer", "ship", "our", "own."]);
 
 const pillars = [
-  { title: "Mission-driven", desc: "We measure success by your business outcome — not by hours billed or features shipped." },
-  { title: "Collaborative", desc: "You get a direct line to the engineers building your product — no layers, no account managers." },
-  { title: "Innovation-first", desc: "We stay ahead of technology trends and bring you options — with honest trade-off analysis." },
-  { title: "Quality assured", desc: "Every release passes functional, performance and security checks before it reaches your users." },
+  {
+    title: "Our mission",
+    desc: "We help businesses grow with the right software. Your customers get a better experience, and you save time and run your business stress-free.",
+  },
+  {
+    title: "Long-term relationship",
+    desc: "We don't disappear after launch. We stay with you to support, improve and grow your software as your business grows.",
+  },
+  {
+    title: "Latest technology",
+    desc: "We build with the latest technology used in the market today, so you get a fast, modern product that stands out from the rest.",
+  },
 ];
 
 const About: React.FC = () => {

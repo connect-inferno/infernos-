@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import type { InfernoScene, CorePose } from "../three/InfernoScene";
 import { onScroll, prefersReducedMotion, isTouch } from "../lib/motion";
+import { getTheme, onThemeChange } from "../lib/theme";
 
 /**
  * Parses a section's `data-orb` / `data-orb-mobile` attribute:
@@ -86,11 +87,15 @@ const CoreCanvas: React.FC = () => {
       const onVisibility = () => (document.hidden ? s.stop() : s.start());
       document.addEventListener("visibilitychange", onVisibility);
 
+      s.setDoom(getTheme() === "doom", true);
+      const offTheme = onThemeChange((t) => s.setDoom(t === "doom"));
+
       updatePose();
       s.start();
 
       return () => {
         offScroll();
+        offTheme();
         window.removeEventListener("scroll", onNativeScroll);
         window.removeEventListener("pointermove", onPointer);
         window.removeEventListener("resize", onResize);

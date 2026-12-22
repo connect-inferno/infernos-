@@ -50,7 +50,8 @@ async function hideOverlays(page) {
       if (style.position !== "fixed" && style.position !== "sticky") continue;
       const r = el.getBoundingClientRect();
       const text = (el.textContent || "").trim();
-      const mentionsCookies = /cookie|consent/i.test(text) && text.length < 2000;
+      // Consent notices that avoid the word "cookie" ("we only use essential storage…")
+      const mentionsCookies = /cookie|consent|essential storage|tracking/i.test(text) && text.length < 2000;
       const cornerBubble = r.width < 120 && r.height < 120 && r.bottom > vh * 0.7 && (r.right > vw * 0.8 || r.left < vw * 0.2);
       const alpha = parseFloat(style.backgroundColor.split(",")[3] ?? "1");
       const backdrop =

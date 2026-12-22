@@ -1,23 +1,43 @@
 import React, { useEffect, useRef } from "react";
 import { gsap, isTouch } from "../lib/motion";
 
-/** The Infernos "IN" mark — two bars and the ember diagonal, as in the brand logo. */
+/**
+ * The Infernos "IN" mark, traced from the brand logo (same shapes and proportions).
+ * The logo's near-black parts are drawn in the text colour so the mark reads on the dark site.
+ */
 export const LogoMark: React.FC<{ size?: number; className?: string }> = ({ size = 28, className }) => (
-  <svg className={className} width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+  <svg className={className} width={size} height={size} viewBox="475 49 1050 1050" fill="none" aria-hidden="true">
     <defs>
-      <linearGradient id="lm-ember" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#ff8a3d" />
-        <stop offset="1" stopColor="#e2300c" />
+      <linearGradient id="lm-bar" gradientUnits="userSpaceOnUse" x1="0" y1="189" x2="0" y2="982">
+        <stop offset="0" stopColor="currentColor" />
+        <stop offset="1" stopColor="currentColor" stopOpacity="0.72" />
       </linearGradient>
-      <linearGradient id="lm-dark" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#7a1a0a" />
-        <stop offset="1" stopColor="#ff5a1f" />
+      <linearGradient id="lm-top" gradientUnits="userSpaceOnUse" x1="0" y1="49" x2="0" y2="524">
+        <stop offset="0" stopColor="#5a1a12" />
+        <stop offset="0.55" stopColor="#a02a14" />
+        <stop offset="1" stopColor="#d4491f" />
+      </linearGradient>
+      <linearGradient id="lm-ember" gradientUnits="userSpaceOnUse" x1="0" y1="221" x2="0" y2="930">
+        <stop offset="0" stopColor="#ff7a2c" />
+        <stop offset="0.35" stopColor="#f76220" />
+        <stop offset="0.7" stopColor="#cf3e19" />
+        <stop offset="1" stopColor="#8f1a0d" />
+      </linearGradient>
+      <linearGradient id="lm-stem" gradientUnits="userSpaceOnUse" x1="0" y1="623" x2="0" y2="1098">
+        <stop offset="0" stopColor="#8a2414" />
+        <stop offset="0.4" stopColor="currentColor" stopOpacity="0.8" />
+        <stop offset="1" stopColor="currentColor" stopOpacity="0.72" />
+      </linearGradient>
+      <linearGradient id="lm-shade" gradientUnits="userSpaceOnUse" x1="1006" y1="696" x2="960" y2="742">
+        <stop offset="0" stopColor="#000" stopOpacity="0.55" />
+        <stop offset="1" stopColor="#000" stopOpacity="0" />
       </linearGradient>
     </defs>
-    <path d="M8 9 L13 6 L13 33 L8 36 Z" fill="currentColor" opacity="0.92" />
-    <path d="M16 3 L21 0.5 L21 23 L16 26 Z" fill="url(#lm-dark)" />
-    <path d="M16 13 L21 10 L30 22 L30 31 Z" fill="url(#lm-ember)" />
-    <path d="M27 9 L32 6 L32 33 L27 36 Z" fill="url(#lm-ember)" />
+    <path d="M692 189 L838 302 L838 982 L692 869 Z" fill="url(#lm-bar)" />
+    <path d="M973 49 L1133 187 L1133 524 L973 374 Z" fill="url(#lm-top)" />
+    <path d="M933 623 L1080 770 L1080 1004 L984 1097 L933 1046 Z" fill="url(#lm-stem)" />
+    <path d="M933 623 L1080 770 L1080 830 L933 690 Z" fill="url(#lm-shade)" />
+    <path d="M933 398 L1192 640 L1193 221 L1307 320 L1307 868 L1241 930 L933 623 Z" fill="url(#lm-ember)" />
   </svg>
 );
 

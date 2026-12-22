@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "../lib/motion";
 import { services } from "../data";
 import { Eyebrow } from "./ui";
+import DoomText from "./DoomText";
 
 /** Big-type index of services; the active row expands and an ember fill sweeps in. */
 const Services: React.FC = () => {
@@ -30,7 +31,7 @@ const Services: React.FC = () => {
         <div className="svc-head">
           <Eyebrow index="(03)">Capabilities</Eyebrow>
           <h2 className="display-lg" data-split>
-            What we <em className="serif-accent">build</em> for you
+            <DoomText doom={<>What we <em className="serif-accent">forge</em> for our allies</>}>What we <em className="serif-accent">build</em> for you</DoomText>
           </h2>
           <p className="lead" data-reveal>
             One team across design, engineering and launch — so nothing gets lost in a hand-off.
@@ -45,6 +46,7 @@ const Services: React.FC = () => {
                 <button className="svc-trigger" onClick={() => setActive(i)} aria-expanded={open}>
                   <span className="svc-num">{String(i + 1).padStart(2, "0")}</span>
                   <span className="svc-title">{s.title}</span>
+                  <img className="svc-img" src={s.image} alt="" width={1600} height={1000} loading="lazy" decoding="async" />
                   <span className="svc-plus" aria-hidden="true" />
                 </button>
                 <div className="svc-body">

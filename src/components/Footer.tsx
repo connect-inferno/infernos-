@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { gsap, scrollToId, scrollToTop } from "../lib/motion";
 import { CONTACT, navLinks } from "../data";
 import { LogoMark } from "./ui";
+import DoomText from "./DoomText";
 
 const Footer: React.FC = () => {
   const root = useRef<HTMLElement>(null);
@@ -28,8 +29,8 @@ const Footer: React.FC = () => {
           <div className="footer-brand">
             <LogoMark size={40} />
             <p>
-              Igniting <em className="serif-accent">extraordinary</em> — web, mobile & e-commerce products from Sangli
-              to everywhere.
+              <DoomText doom={<>Ruling <em className="serif-accent">extraordinary</em> — web, mobile & e-commerce empires from Infernia to everywhere.</>}>Igniting <em className="serif-accent">extraordinary</em> — web, mobile & e-commerce products from Sangli
+              to everywhere.</DoomText>
             </p>
           </div>
           <div className="footer-cols">

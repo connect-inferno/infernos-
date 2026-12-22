@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 import { testimonials } from "../data";
 import { Eyebrow } from "./ui";
+import DoomText from "./DoomText";
 
 const DURATION = 8;
 
@@ -45,7 +46,7 @@ const Testimonials: React.FC = () => {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="container">
-        <Eyebrow index="(06)">Client voices</Eyebrow>
+        <Eyebrow index="(06)"><DoomText doom={<>Word from our allies</>}>Client voices</DoomText></Eyebrow>
 
         <div className="tq" ref={quoteRef} key={i}>
           <span className="tq-mark" aria-hidden="true">“</span>
@@ -59,7 +60,7 @@ const Testimonials: React.FC = () => {
             ))}
           </blockquote>
           <div className="tq-person">
-            <img src={t.logo} alt="" className="tq-logo" loading="lazy" />
+            <img src={t.logo} alt={`${t.company} logo`} className="tq-logo" loading="lazy" />
             <div>
               <span className="tq-name">{t.name}</span>
               <span className="tq-role">

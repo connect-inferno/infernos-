@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion, scrollToId, scrollToY } from "../lib/motion";
 import { projects, Project } from "../data";
 import { Eyebrow } from "./ui";
+import DoomText from "./DoomText";
 
 const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, index }) => (
   <a
@@ -16,12 +17,13 @@ const ProjectCard: React.FC<{ project: Project; index: number }> = ({ project, i
       <img
         className="proj-img"
         src={project.cover}
-        alt=""
+        alt={`${project.title}: ${project.category} project by Infernos`}
         width={1600}
         height={1000}
         loading={index < 3 ? "eager" : "lazy"}
         decoding="async"
       />
+      {project.tag && <span className="proj-tag">{project.tag}</span>}
       <span className="proj-cta" aria-hidden="true">
         Visit site ↗
       </span>
@@ -130,7 +132,7 @@ const Work: React.FC = () => {
           <div>
             <Eyebrow index="(02)">Selected work</Eyebrow>
             <h2 className="display-lg" data-split>
-              Shipped &amp; running <em className="serif-accent">in production</em>
+              <DoomText doom={<>Conquered &amp; ruling <em className="serif-accent">in production</em></>}>Shipped &amp; running <em className="serif-accent">in production</em></DoomText>
             </h2>
           </div>
           <div className="work-counter" aria-hidden="true">

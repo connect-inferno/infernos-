@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { gsap, scrollToId, useSiteReady, isTouch, prefersReducedMotion } from "../lib/motion";
 import { RollButton } from "./ui";
+import { useTheme } from "../lib/theme";
 
 const WORDS = ["products", "platforms", "mobile apps", "storefronts", "experiences"];
 
@@ -28,6 +29,7 @@ const RollingWord: React.FC<{ active: boolean }> = ({ active }) => {
 
 const Hero: React.FC = () => {
   const ready = useSiteReady();
+  const doom = useTheme() === "doom";
   const root = useRef<HTMLElement>(null);
 
   // Intro choreography once the preloader lifts
@@ -78,7 +80,7 @@ const Hero: React.FC = () => {
   return (
     <section ref={root} className="hero" data-orb="0.48 0.04 1.05 1" data-orb-mobile="0.05 0.42 0.95 1" aria-label="Introduction">
       <div className="hero-top hero-fade">
-        <span className="hero-meta">IT Solutions — Sangli, IN</span>
+        <span className="hero-meta">{doom ? "Sovereign realm of Infernos — Sangli, IN" : "IT Solutions — Sangli, IN"}</span>
       </div>
 
       <h1 className="hero-title">
@@ -97,11 +99,11 @@ const Hero: React.FC = () => {
 
       <div className="hero-bottom">
         <p className="hero-sub hero-fade">
-          Full-stack web platforms, mobile apps and e-commerce systems — designed, engineered and shipped to
-          production by a team that treats your product like its own.
+          We help businesses grow with the right software. In our first meeting, we suggest the best solution for
+          you, free of cost.
         </p>
         <div className="hero-actions hero-fade">
-          <RollButton onClick={() => scrollToId("contact")}>Start a project</RollButton>
+          <RollButton onClick={() => scrollToId("contact")}>{doom ? "Request a free audience" : "Schedule a free meeting"}</RollButton>
           <RollButton variant="ghost" onClick={() => scrollToId("work")} arrow={false}>
             View our work
           </RollButton>
