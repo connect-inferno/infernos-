@@ -12,3 +12,9 @@ pnpm-debug.log*
 .vscode/
 .vercel
 scripts/showcase/.shots/
+
+# Separate Flutter app, not part of this website
+/infernos_security/
+
+# Private: client quotations and large marketing files
+/docs/

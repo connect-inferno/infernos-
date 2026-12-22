@@ -4,7 +4,7 @@
 ───────────────────────────────────────────────────────────── */
 
 export const CONTACT = {
-  email: "connect.inferno@gmail.com",
+  email: "contact@infernos.co.in",
   whatsapp: "https://wa.me/7774942956",
   instagram: "https://instagram.com/connect.inferno",
   linkedin: "https://www.linkedin.com/in/infernos-solutions/",
