@@ -27,6 +27,17 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Neha Jadhav & Architects",
+    category: "Architecture · Interiors",
+    desc: "Portfolio website for an architecture and interior design studio in Sangli, where visitors explore homes, interiors and offices room by room.",
+    cover: "/covers/nehajadhav.webp",
+    link: "https://www.nehajadhavarchitects.in/",
+    domain: "nehajadhavarchitects.in",
+    features: ["Room-by-room project galleries", "Enquiries by form or WhatsApp", "Easy to browse on any phone"],
+    year: "2026",
+    tag: "Latest project",
+  },
+  {
     title: "Suyog Motors",
     category: "Automobile · Used cars",
     desc: "Showroom website for a certified used-car dealer in Sangli, where buyers browse inspected cars and book a visit online.",
@@ -35,7 +46,6 @@ export const projects: Project[] = [
     domain: "suyogmotors.in",
     features: ["Inspected used-car listings", "Online visit booking", "Fast, mobile-first browsing"],
     year: "2026",
-    tag: "Latest project",
   },
   {
     title: "Stylux",
